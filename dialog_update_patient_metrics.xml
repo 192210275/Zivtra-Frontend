@@ -1,0 +1,196 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.cardview.widget.CardView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_margin="16dp"
+    app:cardCornerRadius="20dp"
+    app:cardElevation="8dp"
+    app:cardBackgroundColor="#FFFFFF">
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="24dp">
+
+            <!-- Header -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:layout_marginBottom="24dp">
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="Update Patient Metrics"
+                    android:textSize="20sp"
+                    android:textStyle="bold"
+                    android:textColor="#1C2B1A"/>
+                <ImageView
+                    android:id="@+id/btnDismiss"
+                    android:layout_width="32dp"
+                    android:layout_height="32dp"
+                    android:src="@drawable/ic_close"
+                    android:padding="6dp"
+                    android:background="@drawable/bg_circle_icon"
+                    android:backgroundTint="#F2F5F1"
+                    app:tint="#8A9E85"
+                    android:contentDescription="Close" />
+            </LinearLayout>
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Update the latest health metrics to reflect on the patient's dashboard."
+                android:textSize="14sp"
+                android:textColor="#666666"
+                android:layout_marginBottom="24dp"/>
+
+            <!-- Progress & Heart Rate Section -->
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:weightSum="2">
+                <LinearLayout android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:orientation="vertical" android:layout_marginEnd="8dp">
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Recovery Progress (%)" android:textSize="12sp" android:textColor="#888888" android:layout_marginBottom="6dp"/>
+                    <EditText android:id="@+id/etRecovery" android:layout_width="match_parent" android:layout_height="48dp" android:background="@drawable/bg_input_rounded" android:paddingHorizontal="16dp" android:textSize="14sp" android:textColor="#333333" android:hint="ex: 78" android:inputType="number"/>
+                </LinearLayout>
+
+                <LinearLayout android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:orientation="vertical" android:layout_marginStart="8dp">
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Heart Rate (bpm)" android:textSize="12sp" android:textColor="#888888" android:layout_marginBottom="6dp"/>
+                    <EditText android:id="@+id/etHeartRate" android:layout_width="match_parent" android:layout_height="48dp" android:background="@drawable/bg_input_rounded" android:paddingHorizontal="16dp" android:textSize="14sp" android:textColor="#333333" android:hint="ex: 72" android:inputType="number"/>
+                </LinearLayout>
+            </LinearLayout>
+
+            <View android:layout_width="match_parent" android:layout_height="1dp" android:background="#EEEEEE" android:layout_marginVertical="24dp"/>
+
+            <!-- Vital Signs Section -->
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Vital Signs" android:textSize="16sp" android:textStyle="bold" android:textColor="#1C2B1A" android:layout_marginBottom="16dp"/>
+
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:weightSum="3" android:layout_marginBottom="16dp">
+                <LinearLayout android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:orientation="vertical" android:layout_marginEnd="6dp">
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="BP (mmHg)" android:textSize="12sp" android:textColor="#888888" android:layout_marginBottom="6dp"/>
+                    <EditText android:id="@+id/etBloodPressure" android:layout_width="match_parent" android:layout_height="48dp" android:background="@drawable/bg_input_rounded" android:paddingHorizontal="16dp" android:textSize="14sp" android:textColor="#333333" android:hint="120/80" android:inputType="text"/>
+                </LinearLayout>
+
+                <LinearLayout android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:orientation="vertical" android:layout_marginHorizontal="6dp">
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Temp (°F)" android:textSize="12sp" android:textColor="#888888" android:layout_marginBottom="6dp"/>
+                    <EditText android:id="@+id/etTemperature" android:layout_width="match_parent" android:layout_height="48dp" android:background="@drawable/bg_input_rounded" android:paddingHorizontal="16dp" android:textSize="14sp" android:textColor="#333333" android:hint="98.6" android:inputType="numberDecimal"/>
+                </LinearLayout>
+
+                <LinearLayout android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:orientation="vertical" android:layout_marginStart="6dp">
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Weight (kg)" android:textSize="12sp" android:textColor="#888888" android:layout_marginBottom="6dp"/>
+                    <EditText android:id="@+id/etWeight" android:layout_width="match_parent" android:layout_height="48dp" android:background="@drawable/bg_input_rounded" android:paddingHorizontal="16dp" android:textSize="14sp" android:textColor="#333333" android:hint="70" android:inputType="numberDecimal"/>
+                </LinearLayout>
+            </LinearLayout>
+
+            <View android:layout_width="match_parent" android:layout_height="1dp" android:background="#EEEEEE" android:layout_marginBottom="24dp"/>
+
+            <!-- Doshas -->
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Dosha Balance (%)" android:textSize="16sp" android:textStyle="bold" android:textColor="#1C2B1A" android:layout_marginBottom="16dp"/>
+
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:weightSum="3" android:layout_marginBottom="24dp">
+                <LinearLayout android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:orientation="vertical" android:layout_marginEnd="6dp">
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Vata" android:textSize="12sp" android:textColor="#888888" android:layout_marginBottom="6dp"/>
+                    <EditText android:id="@+id/etDoshaVata" android:layout_width="match_parent" android:layout_height="48dp" android:background="@drawable/bg_input_rounded" android:paddingHorizontal="16dp" android:textSize="14sp" android:textColor="#333333" android:hint="ex: 35" android:inputType="number"/>
+                </LinearLayout>
+                <LinearLayout android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:orientation="vertical" android:layout_marginHorizontal="6dp">
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Pitta" android:textSize="12sp" android:textColor="#888888" android:layout_marginBottom="6dp"/>
+                    <EditText android:id="@+id/etDoshaPitta" android:layout_width="match_parent" android:layout_height="48dp" android:background="@drawable/bg_input_rounded" android:paddingHorizontal="16dp" android:textSize="14sp" android:textColor="#333333" android:hint="ex: 30" android:inputType="number"/>
+                </LinearLayout>
+                <LinearLayout android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:orientation="vertical" android:layout_marginStart="6dp">
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Kapha" android:textSize="12sp" android:textColor="#888888" android:layout_marginBottom="6dp"/>
+                    <EditText android:id="@+id/etDoshaKapha" android:layout_width="match_parent" android:layout_height="48dp" android:background="@drawable/bg_input_rounded" android:paddingHorizontal="16dp" android:textSize="14sp" android:textColor="#333333" android:hint="ex: 35" android:inputType="number"/>
+                </LinearLayout>
+            </LinearLayout>
+
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Risk Assessment" android:textSize="16sp" android:textStyle="bold" android:textColor="#1C2B1A" android:layout_marginBottom="16dp"/>
+
+            <Spinner
+                android:id="@+id/spRiskLevel"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:background="@drawable/bg_input_rounded"
+                android:paddingHorizontal="8dp"
+                android:layout_marginBottom="24dp"/>
+
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Bed Allocation" android:textSize="16sp" android:textStyle="bold" android:textColor="#1C2B1A" android:layout_marginBottom="8dp"/>
+            
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:background="@drawable/bg_input_rounded"
+                android:paddingHorizontal="16dp"
+                android:paddingVertical="12dp"
+                android:layout_marginBottom="30dp">
+                
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Admit Patient"
+                        android:textColor="#333333"
+                        android:textSize="14sp"
+                        android:textStyle="bold"/>
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Allocate a bed for inpatient care"
+                        android:textColor="#888888"
+                        android:textSize="12sp"/>
+                </LinearLayout>
+            
+                <androidx.appcompat.widget.SwitchCompat
+                    android:id="@+id/swAdmitPatient"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:theme="@style/Widget.AppCompat.CompoundButton.Switch"/>
+                
+            </LinearLayout>
+
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Additional Information" android:textSize="16sp" android:textStyle="bold" android:textColor="#1C2B1A" android:layout_marginBottom="16dp"/>
+
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Custom Meal Plan" android:textSize="12sp" android:textColor="#888888" android:layout_marginBottom="6dp"/>
+            <EditText android:id="@+id/etMorningDiet" android:layout_width="match_parent" android:layout_height="48dp" android:background="@drawable/bg_input_rounded" android:paddingHorizontal="16dp" android:textSize="14sp" android:textColor="#333333" android:hint="Morning (ex: Warm water)" android:inputType="text" android:layout_marginBottom="8dp"/>
+            <EditText android:id="@+id/etBreakfastDiet" android:layout_width="match_parent" android:layout_height="48dp" android:background="@drawable/bg_input_rounded" android:paddingHorizontal="16dp" android:textSize="14sp" android:textColor="#333333" android:hint="Breakfast (ex: Fruits)" android:inputType="text" android:layout_marginBottom="8dp"/>
+            <EditText android:id="@+id/etLunchDiet" android:layout_width="match_parent" android:layout_height="48dp" android:background="@drawable/bg_input_rounded" android:paddingHorizontal="16dp" android:textSize="14sp" android:textColor="#333333" android:hint="Lunch (ex: Rice)" android:inputType="text" android:layout_marginBottom="8dp"/>
+            <EditText android:id="@+id/etDinnerDiet" android:layout_width="match_parent" android:layout_height="48dp" android:background="@drawable/bg_input_rounded" android:paddingHorizontal="16dp" android:textSize="14sp" android:textColor="#333333" android:hint="Dinner (ex: Salad)" android:inputType="text" android:layout_marginBottom="16dp"/>
+
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:weightSum="2" android:layout_marginBottom="24dp">
+                <LinearLayout android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:orientation="vertical" android:layout_marginEnd="8dp">
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Diet Duration (Days)" android:textSize="12sp" android:textColor="#888888" android:layout_marginBottom="6dp"/>
+                    <EditText android:id="@+id/etDietDays" android:layout_width="match_parent" android:layout_height="48dp" android:background="@drawable/bg_input_rounded" android:paddingHorizontal="16dp" android:textSize="14sp" android:textColor="#333333" android:hint="ex: 14" android:inputType="number"/>
+                </LinearLayout>
+
+                <LinearLayout android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:orientation="vertical" android:layout_marginStart="8dp">
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Success Rate (%)" android:textSize="12sp" android:textColor="#888888" android:layout_marginBottom="6dp"/>
+                    <EditText android:id="@+id/etSuccessRate" android:layout_width="match_parent" android:layout_height="48dp" android:background="@drawable/bg_input_rounded" android:paddingHorizontal="16dp" android:textSize="14sp" android:textColor="#333333" android:hint="ex: 85.5" android:inputType="numberDecimal"/>
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- Save Button -->
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnSaveMetrics"
+                android:layout_width="match_parent"
+                android:layout_height="56dp"
+                android:text="SAVE PATIENT METRICS"
+                android:textSize="15sp"
+                android:textStyle="bold"
+                app:cornerRadius="14dp"
+                app:backgroundTint="#4A7043"
+                android:textColor="#FFFFFF"/>
+
+        </LinearLayout>
+    </ScrollView>
+</androidx.cardview.widget.CardView>

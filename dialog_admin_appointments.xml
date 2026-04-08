@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:background="@drawable/bg_dialog_rounded">
+
+    <!-- Green header bar -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="52dp"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:paddingHorizontal="16dp"
+        android:background="@drawable/bg_dialog_header_green">
+        <ImageView
+            android:layout_width="20dp" android:layout_height="20dp"
+            android:src="@drawable/ic_calendar" android:tint="#FFFFFF"
+            android:scaleType="fitCenter" android:contentDescription="calendar"/>
+        <TextView
+            android:layout_width="0dp" android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="Today's Appointments"
+            android:textColor="#FFFFFF" android:textSize="16sp" android:textStyle="bold"
+            android:layout_marginStart="10dp"/>
+        <ImageView
+            android:id="@+id/ivClose"
+            android:layout_width="28dp" android:layout_height="28dp"
+            android:src="@drawable/ic_close" android:tint="#FFFFFF"
+            android:scaleType="fitCenter" android:contentDescription="Close"
+            android:clickable="true" android:focusable="true"/>
+    </LinearLayout>
+
+    <!-- Stat chips: Total | Done | Pending -->
+    <LinearLayout
+        android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:paddingHorizontal="12dp" android:paddingTop="12dp" android:paddingBottom="10dp"
+        android:weightSum="3" android:background="#FFFFFF">
+        <LinearLayout
+            android:layout_width="0dp" android:layout_height="60dp" android:layout_weight="1"
+            android:orientation="vertical" android:gravity="center"
+            android:layout_marginEnd="5dp" android:background="@drawable/bg_stat_chip_green">
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="Total" android:textColor="#888888" android:textSize="11sp"/>
+            <TextView android:id="@+id/tvHeaderTotal" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="24" android:textColor="#5B8A35" android:textSize="22sp" android:textStyle="bold"/>
+        </LinearLayout>
+        <LinearLayout
+            android:layout_width="0dp" android:layout_height="60dp" android:layout_weight="1"
+            android:orientation="vertical" android:gravity="center"
+            android:layout_marginHorizontal="5dp" android:background="@drawable/bg_stat_chip_green">
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="Done" android:textColor="#888888" android:textSize="11sp"/>
+            <TextView android:id="@+id/tvHeaderDone" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="18" android:textColor="#5B8A35" android:textSize="22sp" android:textStyle="bold"/>
+        </LinearLayout>
+        <LinearLayout
+            android:layout_width="0dp" android:layout_height="60dp" android:layout_weight="1"
+            android:orientation="vertical" android:gravity="center"
+            android:layout_marginStart="5dp" android:background="@drawable/bg_stat_chip_orange">
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="Pending" android:textColor="#888888" android:textSize="11sp"/>
+            <TextView android:id="@+id/tvHeaderPending" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="6" android:textColor="#E07A2B" android:textSize="22sp" android:textStyle="bold"/>
+        </LinearLayout>
+    </LinearLayout>
+
+    <!-- Thin divider -->
+    <View android:layout_width="match_parent" android:layout_height="1dp" android:background="#E0E0E0"/>
+
+    <!-- Scrollable appointment rows -->
+    <ScrollView
+        android:layout_width="match_parent" android:layout_height="360dp"
+        android:overScrollMode="never" android:background="#FFFFFF">
+        <LinearLayout
+            android:id="@+id/rowContainer"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingBottom="4dp"/>
+    </ScrollView>
+
+    <!-- Thin divider -->
+    <View android:layout_width="match_parent" android:layout_height="1dp" android:background="#E0E0E0"/>
+
+    <!-- Bottom 2 buttons -->
+    <LinearLayout
+        android:layout_width="match_parent" android:layout_height="52dp"
+        android:orientation="horizontal" android:weightSum="2">
+        <Button
+            android:id="@+id/btnNewAppointment"
+            android:layout_width="0dp" android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:text="New Appointment"
+            android:textColor="#FFFFFF" android:textSize="13sp" android:textStyle="bold"
+            android:background="#5B8A35"
+            android:stateListAnimator="@null" android:elevation="0dp"/>
+        <Button
+            android:id="@+id/btnPrintSchedule"
+            android:layout_width="0dp" android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:text="Print Schedule"
+            android:textColor="#7A6043" android:textSize="13sp" android:textStyle="bold"
+            android:background="#C9B99A"
+            android:stateListAnimator="@null" android:elevation="0dp"/>
+    </LinearLayout>
+</LinearLayout>

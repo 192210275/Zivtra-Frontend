@@ -1,0 +1,210 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="#EEF1E8"
+    android:fitsSystemWindows="true">
+
+    <!-- Header -->
+    <LinearLayout android:layout_width="match_parent" android:layout_height="60dp"
+        android:orientation="horizontal" android:gravity="center_vertical"
+        android:paddingHorizontal="16dp" android:background="#EEF1E8">
+        <FrameLayout android:layout_width="36dp" android:layout_height="36dp"
+            android:background="@drawable/bg_circle" android:backgroundTint="#5B8A35">
+            <ImageView android:layout_width="20dp" android:layout_height="20dp"
+                android:layout_gravity="center" android:src="@drawable/ic_leaf"
+                android:scaleType="fitCenter" android:contentDescription="logo"/>
+        </FrameLayout>
+        <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
+            android:layout_weight="1" android:orientation="vertical" android:layout_marginStart="10dp">
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="Zivtra" android:textColor="#2C2C2C" android:textSize="15sp" android:textStyle="bold"/>
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="Admin Portal" android:textColor="#777777" android:textSize="12sp"/>
+        </LinearLayout>
+        <ImageView android:id="@+id/ivLogout" android:layout_width="28dp" android:layout_height="28dp"
+            android:src="@drawable/ic_logout" android:scaleType="fitCenter"
+            android:contentDescription="Logout" android:tint="#777777"
+            android:clickable="true" android:focusable="true"/>
+    </LinearLayout>
+
+    <ScrollView android:layout_width="match_parent" android:layout_height="0dp"
+        android:layout_weight="1" android:overScrollMode="never">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="vertical" android:paddingHorizontal="14dp" android:paddingBottom="16dp">
+
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="Patient Management" android:textColor="#1C2B1A" android:textSize="26sp"
+                android:textStyle="bold" android:layout_marginTop="4dp"/>
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="Manage all clinic patients" android:textColor="#777777"
+                android:textSize="13sp" android:layout_marginBottom="14dp"/>
+
+            <!-- Stat pills: Active | Discharged | Total -->
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="horizontal" android:weightSum="3" android:layout_marginBottom="12dp">
+                <!-- Active (selected green) -->
+                <androidx.cardview.widget.CardView android:layout_width="0dp" android:layout_height="wrap_content"
+                    android:layout_weight="1" android:layout_marginEnd="5dp"
+                    app:cardCornerRadius="12dp" app:cardElevation="2dp" app:cardBackgroundColor="#E8F0E0">
+                    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:orientation="vertical" android:gravity="center" android:paddingVertical="12dp" android:paddingHorizontal="4dp">
+                        <TextView android:id="@+id/tvStatActive" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                            android:text="4" android:textColor="#5B8A35" android:textSize="20sp" android:textStyle="bold"/>
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                            android:text="Active" android:textColor="#5B8A35" android:textSize="11sp" android:maxLines="1" android:ellipsize="end"/>
+                    </LinearLayout>
+                </androidx.cardview.widget.CardView>
+                <!-- Discharged -->
+                <androidx.cardview.widget.CardView android:layout_width="0dp" android:layout_height="wrap_content"
+                    android:layout_weight="1" android:layout_marginHorizontal="5dp"
+                    app:cardCornerRadius="12dp" app:cardElevation="2dp" app:cardBackgroundColor="#FFFFFF">
+                    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:orientation="vertical" android:gravity="center" android:paddingVertical="12dp" android:paddingHorizontal="4dp">
+                        <TextView android:id="@+id/tvStatDischarged" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                            android:text="1" android:textColor="#1C2B1A" android:textSize="20sp" android:textStyle="bold"/>
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                            android:text="Discharged" android:textColor="#777777" android:textSize="11sp" android:maxLines="1" android:ellipsize="end"/>
+                    </LinearLayout>
+                </androidx.cardview.widget.CardView>
+                <!-- Total -->
+                <androidx.cardview.widget.CardView android:layout_width="0dp" android:layout_height="wrap_content"
+                    android:layout_weight="1" android:layout_marginStart="5dp"
+                    app:cardCornerRadius="12dp" app:cardElevation="2dp" app:cardBackgroundColor="#FFFFFF">
+                    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:orientation="vertical" android:gravity="center" android:paddingVertical="12dp" android:paddingHorizontal="4dp">
+                        <TextView android:id="@+id/tvStatTotal" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                            android:text="5" android:textColor="#1C2B1A" android:textSize="20sp" android:textStyle="bold"/>
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                            android:text="Total" android:textColor="#777777" android:textSize="11sp" android:maxLines="1" android:ellipsize="end"/>
+                    </LinearLayout>
+                </androidx.cardview.widget.CardView>
+            </LinearLayout>
+
+            <!-- Search bar -->
+            <LinearLayout android:layout_width="match_parent" android:layout_height="46dp"
+                android:orientation="horizontal" android:gravity="center_vertical"
+                android:background="@drawable/bg_input_field" android:paddingHorizontal="14dp"
+                android:layout_marginBottom="12dp">
+                <ImageView android:layout_width="18dp" android:layout_height="18dp"
+                    android:src="@drawable/ic_search" android:tint="#AAAAAA" android:scaleType="fitCenter"
+                    android:contentDescription="Search"/>
+                <EditText
+                    android:id="@+id/etSearchPatients"
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:hint="Search patients..." android:textColorHint="#BBBBBB"
+                    android:textColor="#1C2B1A"
+                    android:background="@null"
+                    android:maxLines="1"
+                    android:inputType="text"
+                    android:textSize="14sp" android:layout_marginStart="10dp"/>
+            </LinearLayout>
+
+            <!-- Doctors + All Patients side-by-side -->
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="horizontal" android:weightSum="5" android:layout_marginBottom="10dp">
+
+                <!-- Doctors -->
+                <androidx.cardview.widget.CardView android:layout_width="0dp" android:layout_height="wrap_content"
+                    android:layout_weight="2" android:layout_marginEnd="5dp"
+                    app:cardCornerRadius="14dp" app:cardElevation="2dp" app:cardBackgroundColor="#FFFFFF">
+                    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:orientation="vertical" android:padding="12dp">
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                            android:text="Doctors" android:textColor="#1C2B1A"
+                            android:textSize="13sp" android:textStyle="bold" android:layout_marginBottom="10dp"/>
+                        
+                        <androidx.recyclerview.widget.RecyclerView
+                            android:id="@+id/rvAdminDoctors"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:nestedScrollingEnabled="false"
+                            android:overScrollMode="never" />
+                            
+                    </LinearLayout>
+                </androidx.cardview.widget.CardView>
+
+            <!-- All Patients Grid -->
+            <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
+                android:layout_weight="3" android:layout_marginStart="5dp"
+                android:orientation="vertical" android:layout_marginBottom="12dp">
+                
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="All Patients" android:textColor="#1C2B1A"
+                    android:textSize="13sp" android:textStyle="bold" android:layout_marginBottom="10dp"/>
+
+                <androidx.recyclerview.widget.RecyclerView
+                    android:id="@+id/rvAdminPatients"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:nestedScrollingEnabled="false"
+                    android:overScrollMode="never" />
+            </LinearLayout>
+            </LinearLayout>
+
+            <!-- Add New Patient button -->
+            <Button android:id="@+id/btnAddPatient"
+                android:layout_width="match_parent" android:layout_height="52dp"
+                android:text="＋  Add New Patient"
+                android:textColor="#FFFFFF" android:textSize="15sp" android:textStyle="bold"
+                android:background="@drawable/bg_button_rounded" android:backgroundTint="#5B8A35"
+                android:stateListAnimator="@null" android:elevation="0dp"/>
+        </LinearLayout>
+    </ScrollView>
+
+    <!-- 6-Tab Bottom Nav — Patients active -->
+    <LinearLayout android:id="@+id/bottomNavContainer" android:layout_width="match_parent"
+        android:layout_height="72dp" android:orientation="horizontal"
+        android:background="#FFFFFF" android:elevation="8dp" android:weightSum="6">
+        <LinearLayout android:id="@+id/navHome" android:layout_width="0dp" android:layout_height="match_parent"
+            android:layout_weight="1" android:orientation="vertical" android:gravity="center"
+            android:clickable="true" android:focusable="true">
+            <ImageView android:layout_width="22dp" android:layout_height="22dp"
+                android:src="@drawable/ic_nav_home" android:tint="#999999" android:scaleType="fitCenter" android:contentDescription="Home"/>
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="Home" android:textColor="#999999" android:textSize="10sp" android:layout_marginTop="3dp"/>
+        </LinearLayout>
+        <LinearLayout android:id="@+id/navPatients" android:layout_width="0dp" android:layout_height="match_parent"
+            android:layout_weight="1" android:orientation="vertical" android:gravity="center"
+            android:background="#F5F0E8" android:clickable="true" android:focusable="true">
+            <ImageView android:layout_width="22dp" android:layout_height="22dp"
+                android:src="@drawable/ic_person" android:tint="#8B7355" android:scaleType="fitCenter" android:contentDescription="Patients"/>
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="Patients" android:textColor="#8B7355" android:textSize="10sp" android:layout_marginTop="3dp"/>
+        </LinearLayout>
+        <LinearLayout android:id="@+id/navAnalytics" android:layout_width="0dp" android:layout_height="match_parent"
+            android:layout_weight="1" android:orientation="vertical" android:gravity="center"
+            android:clickable="true" android:focusable="true">
+            <ImageView android:layout_width="22dp" android:layout_height="22dp"
+                android:src="@drawable/ic_bar_chart" android:tint="#999999" android:scaleType="fitCenter" android:contentDescription="Analytics"/>
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="Analytics" android:textColor="#999999" android:textSize="10sp" android:layout_marginTop="3dp"/>
+        </LinearLayout>
+        <LinearLayout android:id="@+id/navSchedule" android:layout_width="0dp" android:layout_height="match_parent"
+            android:layout_weight="1" android:orientation="vertical" android:gravity="center"
+            android:clickable="true" android:focusable="true">
+            <ImageView android:layout_width="22dp" android:layout_height="22dp"
+                android:src="@drawable/ic_calendar" android:tint="#999999" android:scaleType="fitCenter" android:contentDescription="Schedule"/>
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="Schedule" android:textColor="#999999" android:textSize="10sp" android:layout_marginTop="3dp"/>
+        </LinearLayout>
+        <LinearLayout android:id="@+id/navProfile" android:layout_width="0dp" android:layout_height="match_parent"
+            android:layout_weight="1" android:orientation="vertical" android:gravity="center"
+            android:clickable="true" android:focusable="true">
+            <ImageView android:layout_width="22dp" android:layout_height="22dp"
+                android:src="@drawable/ic_nav_profile" android:tint="#999999" android:scaleType="fitCenter" android:contentDescription="Profile"/>
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="Profile" android:textColor="#999999" android:textSize="10sp" android:layout_marginTop="3dp"/>
+        </LinearLayout>
+        <LinearLayout android:id="@+id/navSettings" android:layout_width="0dp" android:layout_height="match_parent"
+            android:layout_weight="1" android:orientation="vertical" android:gravity="center"
+            android:clickable="true" android:focusable="true">
+            <ImageView android:layout_width="22dp" android:layout_height="22dp"
+                android:src="@drawable/ic_settings" android:tint="#999999" android:scaleType="fitCenter" android:contentDescription="Settings"/>
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="Settings" android:textColor="#999999" android:textSize="10sp" android:layout_marginTop="3dp"/>
+        </LinearLayout>
+    </LinearLayout>
+</LinearLayout>

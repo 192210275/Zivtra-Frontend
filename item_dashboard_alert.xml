@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical">
+
+    <View
+        android:id="@+id/vTopDivider"
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:background="#FFCCCC"
+        android:layout_marginVertical="10dp"
+        android:visibility="gone"/>
+
+    <TextView
+        android:id="@+id/tvAlertName"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Patient Name"
+        android:textSize="12sp"
+        android:textStyle="bold"
+        android:textColor="#1C2B1A" />
+
+    <TextView
+        android:id="@+id/tvAlertReason"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Alert Reason"
+        android:textSize="11sp"
+        android:textColor="#555555"
+        android:layout_marginTop="2dp" />
+
+    <TextView
+        android:id="@+id/tvAlertReviewBtn"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Review"
+        android:textSize="12sp"
+        android:textColor="#5B8A35"
+        android:textStyle="bold"
+        android:layout_marginTop="6dp" />
+
+</LinearLayout>

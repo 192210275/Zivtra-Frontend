@@ -1,0 +1,181 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:background="@drawable/bg_dialog_rounded">
+
+    <!-- Header bar -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="56dp"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:paddingHorizontal="20dp"
+        android:background="@drawable/bg_dialog_header_brown">
+
+        <TextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="Add New Staff"
+            android:textColor="#FFFFFF"
+            android:textSize="17sp"
+            android:textStyle="bold"/>
+
+        <TextView
+            android:id="@+id/btnDismiss"
+            android:layout_width="28dp"
+            android:layout_height="28dp"
+            android:text="✕"
+            android:textColor="#FFFFFF"
+            android:textSize="16sp"
+            android:gravity="center"
+            android:clickable="true"
+            android:focusable="true"/>
+    </LinearLayout>
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+
+        <!-- Form body -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="20dp"
+            android:background="#FFFFFF">
+
+            <!-- Staff Name -->
+            <TextView
+                android:text="Full Name"
+                android:textSize="13sp"
+                android:textColor="#1C2B1A"
+                android:textStyle="bold"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="6dp"/>
+
+            <EditText
+                android:id="@+id/etStaffName"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:hint="First Last"
+                android:textSize="14sp"
+                android:textColor="#1C2B1A"
+                android:textColorHint="#BBBBBB"
+                android:background="@drawable/bg_input_field"
+                android:paddingHorizontal="14dp"
+                android:inputType="textPersonName"
+                android:importantForAutofill="no"/>
+
+            <!-- Email -->
+            <TextView
+                android:text="Email Address"
+                android:textSize="13sp"
+                android:textColor="#1C2B1A"
+                android:textStyle="bold"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dp"
+                android:layout_marginBottom="6dp"/>
+
+            <EditText
+                android:id="@+id/etEmail"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:hint="email@example.com"
+                android:textSize="14sp"
+                android:textColor="#1C2B1A"
+                android:textColorHint="#BBBBBB"
+                android:background="@drawable/bg_input_field"
+                android:paddingHorizontal="14dp"
+                android:inputType="textEmailAddress"
+                android:importantForAutofill="no"/>
+
+            <!-- Phone -->
+            <TextView
+                android:text="Phone Number"
+                android:textSize="13sp"
+                android:textColor="#1C2B1A"
+                android:textStyle="bold"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dp"
+                android:layout_marginBottom="6dp"/>
+
+            <EditText
+                android:id="@+id/etPhone"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:hint="e.g. 9876543210"
+                android:textSize="14sp"
+                android:textColor="#1C2B1A"
+                android:textColorHint="#BBBBBB"
+                android:background="@drawable/bg_input_field"
+                android:paddingHorizontal="14dp"
+                android:inputType="phone"
+                android:importantForAutofill="no"/>
+
+            <!-- Password -->
+            <TextView
+                android:text="Set Password"
+                android:textSize="13sp"
+                android:textColor="#1C2B1A"
+                android:textStyle="bold"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dp"
+                android:layout_marginBottom="6dp"/>
+
+            <EditText
+                android:id="@+id/etPassword"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:hint="Create a strong password"
+                android:textSize="14sp"
+                android:textColor="#1C2B1A"
+                android:textColorHint="#BBBBBB"
+                android:background="@drawable/bg_input_field"
+                android:paddingHorizontal="14dp"
+                android:inputType="textPassword"
+                android:importantForAutofill="no"/>
+
+            <!-- Role Dropdown -->
+            <TextView
+                android:text="Staff Role"
+                android:textSize="13sp"
+                android:textColor="#1C2B1A"
+                android:textStyle="bold"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dp"
+                android:layout_marginBottom="6dp"/>
+
+            <Spinner
+                android:id="@+id/spRole"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:background="@drawable/bg_input_field"
+                android:paddingHorizontal="4dp" />
+
+            <!-- Add Staff button -->
+            <Button
+                android:id="@+id/btnAddStaffConfirm"
+                android:layout_width="match_parent"
+                android:layout_height="52dp"
+                android:layout_marginTop="22dp"
+                android:text="Register Staff"
+                android:textColor="#FFFFFF"
+                android:textSize="15sp"
+                android:textStyle="bold"
+                android:backgroundTint="#9B7B54"
+                android:background="@drawable/bg_button_rounded"
+                android:stateListAnimator="@null"
+                android:elevation="0dp"/>
+
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>

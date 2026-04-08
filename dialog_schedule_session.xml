@@ -1,0 +1,261 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:background="@drawable/bg_dialog_rounded">
+
+    <!-- Header bar -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="56dp"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:paddingHorizontal="20dp"
+        android:background="@drawable/bg_dialog_header">
+
+        <TextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="Schedule New Session"
+            android:textColor="#FFFFFF"
+            android:textSize="17sp"
+            android:textStyle="bold"/>
+
+        <TextView
+            android:id="@+id/btnDismiss"
+            android:layout_width="28dp"
+            android:layout_height="28dp"
+            android:text="✕"
+            android:textColor="#FFFFFF"
+            android:textSize="16sp"
+            android:gravity="center"
+            android:clickable="true"
+            android:focusable="true"/>
+    </LinearLayout>
+
+    <!-- Form body -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="20dp"
+        android:background="#FFFFFF">
+
+        <!-- Patient Name -->
+        <TextView
+            android:text="Patient Name"
+            android:textSize="13sp"
+            android:textColor="#1C2B1A"
+            android:textStyle="bold"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="6dp"/>
+
+        <AutoCompleteTextView
+            android:id="@+id/etPatientName"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:hint="Select or type patient name"
+            android:textSize="14sp"
+            android:textColor="#1C2B1A"
+            android:textColorHint="#BBBBBB"
+            android:background="@drawable/bg_input_field"
+            android:paddingHorizontal="14dp"
+            android:inputType="textPersonName"
+            android:completionThreshold="1"
+            android:dropDownHeight="200dp"
+            android:importantForAutofill="no"/>
+
+        <!-- Therapy Type -->
+        <TextView
+            android:text="Therapy Type"
+            android:textSize="13sp"
+            android:textColor="#1C2B1A"
+            android:textStyle="bold"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="14dp"
+            android:layout_marginBottom="6dp"/>
+
+        <EditText
+            android:id="@+id/etTherapyType"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:hint=""
+            android:textSize="14sp"
+            android:textColor="#1C2B1A"
+            android:background="@drawable/bg_input_field"
+            android:paddingHorizontal="14dp"
+            android:inputType="text"
+            android:importantForAutofill="no"/>
+
+        <!-- Date + Time row -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:layout_marginTop="14dp"
+            android:weightSum="2">
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:orientation="vertical"
+                android:layout_marginEnd="8dp">
+                <TextView
+                    android:text="Date"
+                    android:textSize="13sp"
+                    android:textColor="#1C2B1A"
+                    android:textStyle="bold"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="6dp"/>
+                <EditText
+                    android:id="@+id/etDate"
+                    android:layout_width="match_parent"
+                    android:layout_height="48dp"
+                    android:hint=""
+                    android:textSize="14sp"
+                    android:textColor="#1C2B1A"
+                    android:background="@drawable/bg_input_field"
+                    android:paddingHorizontal="14dp"
+                    android:inputType="date"
+                    android:importantForAutofill="no"/>
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:orientation="vertical"
+                android:layout_marginStart="8dp">
+                <TextView
+                    android:text="Time"
+                    android:textSize="13sp"
+                    android:textColor="#1C2B1A"
+                    android:textStyle="bold"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="6dp"/>
+                <EditText
+                    android:id="@+id/etTime"
+                    android:layout_width="match_parent"
+                    android:layout_height="48dp"
+                    android:hint=""
+                    android:textSize="14sp"
+                    android:textColor="#1C2B1A"
+                    android:background="@drawable/bg_input_field"
+                    android:paddingHorizontal="14dp"
+                    android:inputType="time"
+                    android:importantForAutofill="no"/>
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- Duration + Room row -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:layout_marginTop="14dp"
+            android:weightSum="2">
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:orientation="vertical"
+                android:layout_marginEnd="8dp">
+                <TextView
+                    android:text="Duration"
+                    android:textSize="13sp"
+                    android:textColor="#1C2B1A"
+                    android:textStyle="bold"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="6dp"/>
+                <EditText
+                    android:id="@+id/etDuration"
+                    android:layout_width="match_parent"
+                    android:layout_height="48dp"
+                    android:hint=""
+                    android:textSize="14sp"
+                    android:textColor="#1C2B1A"
+                    android:background="@drawable/bg_input_field"
+                    android:paddingHorizontal="14dp"
+                    android:inputType="text"
+                    android:importantForAutofill="no"/>
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:orientation="vertical"
+                android:layout_marginStart="8dp">
+                <TextView
+                    android:text="Room"
+                    android:textSize="13sp"
+                    android:textColor="#1C2B1A"
+                    android:textStyle="bold"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="6dp"/>
+                <EditText
+                    android:id="@+id/etRoom"
+                    android:layout_width="match_parent"
+                    android:layout_height="48dp"
+                    android:hint=""
+                    android:textSize="14sp"
+                    android:textColor="#1C2B1A"
+                    android:background="@drawable/bg_input_field"
+                    android:paddingHorizontal="14dp"
+                    android:inputType="text"
+                    android:importantForAutofill="no"/>
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- Preparation Instructions row -->
+        <TextView
+            android:text="Preparation Instructions"
+            android:textSize="13sp"
+            android:textColor="#1C2B1A"
+            android:textStyle="bold"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="14dp"
+            android:layout_marginBottom="6dp"/>
+
+        <EditText
+            android:id="@+id/etPrepInstr"
+            android:layout_width="match_parent"
+            android:layout_height="80dp"
+            android:hint="e.g. Please arrive 10 min early."
+            android:textSize="14sp"
+            android:gravity="top|start"
+            android:textColor="#1C2B1A"
+            android:background="@drawable/bg_input_field"
+            android:padding="14dp"
+            android:inputType="textMultiLine"
+            android:importantForAutofill="no"/>
+
+        <!-- Schedule Session button -->
+        <Button
+            android:id="@+id/btnScheduleConfirm"
+            android:layout_width="match_parent"
+            android:layout_height="52dp"
+            android:layout_marginTop="22dp"
+            android:text="Schedule Session"
+            android:textColor="#FFFFFF"
+            android:textSize="15sp"
+            android:textStyle="bold"
+            android:backgroundTint="#9B7B54"
+            android:background="@drawable/bg_button_rounded"
+            android:stateListAnimator="@null"
+            android:elevation="0dp"/>
+
+    </LinearLayout>
+</LinearLayout>

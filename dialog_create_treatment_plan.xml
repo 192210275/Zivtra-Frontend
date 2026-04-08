@@ -1,0 +1,193 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:background="@drawable/bg_dialog_rounded">
+
+    <!-- Header bar -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="56dp"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:paddingHorizontal="20dp"
+        android:background="@drawable/bg_dialog_header_green">
+
+        <TextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="Create Treatment Plan"
+            android:textColor="#FFFFFF"
+            android:textSize="17sp"
+            android:textStyle="bold"/>
+
+        <ImageView
+            android:id="@+id/btnDismiss"
+            android:layout_width="24dp"
+            android:layout_height="24dp"
+            android:src="@drawable/ic_close"
+            app:tint="#FFFFFF"
+            android:clickable="true"
+            android:focusable="true"/>
+    </LinearLayout>
+
+    <!-- Content area -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="24dp"
+        android:background="#FFFFFF">
+
+        <!-- Patient Name Autocomplete -->
+        <TextView
+            android:text="Patient Name"
+            android:textSize="14sp"
+            android:textStyle="bold"
+            android:textColor="#1C2B1A"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"/>
+        <AutoCompleteTextView
+            android:id="@+id/etPatientName"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:layout_marginTop="8dp"
+            android:background="@drawable/bg_edittext"
+            android:paddingHorizontal="16dp"
+            android:hint="Select patient"
+            android:textColorHint="#999999"
+            android:textSize="14sp"
+            android:textColor="#1C2B1A"
+            android:singleLine="true"/>
+
+        <!-- Therapy Type Options -->
+        <TextView
+            android:text="Therapy Type"
+            android:textSize="14sp"
+            android:textStyle="bold"
+            android:textColor="#1C2B1A"
+            android:layout_marginTop="16dp"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"/>
+        <AutoCompleteTextView
+            android:id="@+id/etTherapyType"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:layout_marginTop="8dp"
+            android:background="@drawable/bg_edittext"
+            android:paddingHorizontal="16dp"
+            android:hint="e.g. Vamana, Virechana"
+            android:textColorHint="#999999"
+            android:textSize="14sp"
+            android:textColor="#1C2B1A"
+            android:singleLine="true"/>
+
+        <!-- Duration & Sessions Row -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:layout_marginTop="16dp"
+            android:weightSum="2">
+
+            <!-- Duration -->
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:layout_marginEnd="8dp"
+                android:orientation="vertical">
+                <TextView
+                    android:text="Duration (days)"
+                    android:textSize="14sp"
+                    android:textStyle="bold"
+                    android:textColor="#1C2B1A"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"/>
+                <EditText
+                    android:id="@+id/etDuration"
+                    android:layout_width="match_parent"
+                    android:layout_height="48dp"
+                    android:layout_marginTop="8dp"
+                    android:background="@drawable/bg_edittext"
+                    android:paddingHorizontal="16dp"
+                    android:hint="14"
+                    android:inputType="number"
+                    android:textColorHint="#999999"
+                    android:textSize="14sp"
+                    android:textColor="#1C2B1A"/>
+            </LinearLayout>
+
+            <!-- Sessions -->
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:layout_marginStart="8dp"
+                android:orientation="vertical">
+                <TextView
+                    android:text="Sessions"
+                    android:textSize="14sp"
+                    android:textStyle="bold"
+                    android:textColor="#1C2B1A"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"/>
+                <EditText
+                    android:id="@+id/etSessions"
+                    android:layout_width="match_parent"
+                    android:layout_height="48dp"
+                    android:layout_marginTop="8dp"
+                    android:background="@drawable/bg_edittext"
+                    android:paddingHorizontal="16dp"
+                    android:hint="7"
+                    android:inputType="number"
+                    android:textColorHint="#999999"
+                    android:textSize="14sp"
+                    android:textColor="#1C2B1A"/>
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- Notes -->
+        <TextView
+            android:text="Notes"
+            android:textSize="14sp"
+            android:textStyle="bold"
+            android:textColor="#1C2B1A"
+            android:layout_marginTop="16dp"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"/>
+        <EditText
+            android:id="@+id/etNotes"
+            android:layout_width="match_parent"
+            android:layout_height="100dp"
+            android:layout_marginTop="8dp"
+            android:background="@drawable/bg_edittext"
+            android:padding="16dp"
+            android:hint="Treatment plan notes..."
+            android:textColorHint="#999999"
+            android:textSize="14sp"
+            android:textColor="#1C2B1A"
+            android:gravity="top|start"
+            android:inputType="textMultiLine"/>
+
+        <!-- Submit Button -->
+        <Button
+            android:id="@+id/btnCreatePlan"
+            android:layout_width="match_parent"
+            android:layout_height="52dp"
+            android:layout_marginTop="24dp"
+            android:text="CREATE PLAN"
+            android:textColor="#FFFFFF"
+            android:textSize="14sp"
+            android:textStyle="bold"
+            android:backgroundTint="#7A9A5A"
+            android:background="@drawable/bg_button_rounded"
+            android:stateListAnimator="@null"
+            android:elevation="0dp"/>
+
+    </LinearLayout>
+</LinearLayout>

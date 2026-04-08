@@ -1,0 +1,151 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.coordinatorlayout.widget.CoordinatorLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#EEF1E8"
+    android:fitsSystemWindows="true">
+
+    <androidx.core.widget.NestedScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:paddingBottom="72dp"
+        android:clipToPadding="false">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <!-- ===== HEADER ===== -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:paddingHorizontal="16dp"
+                android:paddingTop="16dp"
+                android:paddingBottom="4dp">
+
+                <FrameLayout android:layout_width="36dp" android:layout_height="36dp"
+                    android:background="@drawable/bg_app_icon">
+                    <ImageView android:layout_width="20dp" android:layout_height="20dp"
+                        android:layout_gravity="center" android:src="@drawable/ic_stethoscope"
+                        android:scaleType="fitCenter" android:contentDescription="Logo" />
+                </FrameLayout>
+
+                <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
+                    android:layout_weight="1" android:orientation="vertical" android:layout_marginStart="8dp">
+                    <TextView android:text="Zivtra" android:textColor="#2C2C2C" android:textSize="15sp"
+                        android:textStyle="bold" android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+                    <TextView android:text="Doctor Portal" android:textColor="#888888" android:textSize="11sp"
+                        android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+                </LinearLayout>
+
+                <ImageView android:id="@+id/ivSettings" android:layout_width="32dp" android:layout_height="32dp"
+                    android:padding="4dp" android:src="@drawable/ic_settings" android:contentDescription="Settings"
+                    android:layout_marginEnd="4dp"/>
+                <ImageView android:id="@+id/ivLogout" android:layout_width="32dp" android:layout_height="32dp"
+                    android:padding="4dp" android:src="@drawable/ic_logout" android:contentDescription="Logout"/>
+            </LinearLayout>
+
+            <!-- ===== PAGE TITLE ===== -->
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="vertical" android:paddingHorizontal="16dp"
+                android:paddingTop="20dp" android:paddingBottom="12dp">
+                <TextView android:text="My Patients" android:textColor="#1C2B1A"
+                    android:textSize="24sp" android:textStyle="bold"
+                    android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+                <TextView android:text="Manage active patient cases" android:textColor="#888888"
+                    android:textSize="13sp" android:layout_marginTop="3dp"
+                    android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+            </LinearLayout>
+
+            <!-- ===== SEARCH BAR ===== -->
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="16dp"
+                app:cardCornerRadius="10dp"
+                app:cardElevation="0dp"
+                app:cardBackgroundColor="#FFFFFF"
+                app:strokeWidth="0dp">
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="48dp"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical"
+                    android:paddingHorizontal="12dp">
+                    <ImageView android:layout_width="18dp" android:layout_height="18dp"
+                        android:src="@drawable/ic_shield_check" android:scaleType="fitCenter"
+                        android:contentDescription="Search" android:tint="#AAAAAA"/>
+                    <EditText android:id="@+id/etSearch"
+                        android:layout_width="0dp" android:layout_height="match_parent"
+                        android:layout_weight="1" android:layout_marginStart="8dp"
+                        android:hint="Search patients..." android:textColorHint="#BBBBBB"
+                        android:textSize="14sp" android:textColor="#3A3A3A"
+                        android:background="@android:color/transparent"
+                        android:singleLine="true" android:inputType="text" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- ===== DYNAMIC PATIENT CARDS GRID ===== -->
+            <GridLayout
+                android:id="@+id/glPatientsGrid"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dp"
+                android:layout_marginHorizontal="10dp"
+                android:columnCount="2"
+                android:useDefaultMargins="false"
+                android:alignmentMode="alignBounds" />
+
+            <!-- ===== ADD NEW PATIENT BUTTON ===== -->
+            <Button
+                android:id="@+id/btnAddPatient"
+                android:layout_width="match_parent"
+                android:layout_height="52dp"
+                android:layout_marginHorizontal="16dp"
+                android:layout_marginTop="16dp"
+                android:layout_marginBottom="16dp"
+                android:text="Add New Patient"
+                android:textColor="#FFFFFF"
+                android:textSize="15sp"
+                android:textStyle="bold"
+                android:background="@drawable/bg_button_rounded"
+                android:stateListAnimator="@null"
+                android:elevation="0dp" />
+
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+
+    <!-- CUSTOM 6-TAB BOTTOM NAV -->
+    <LinearLayout android:id="@+id/bottomNavContainer" android:layout_width="match_parent" android:layout_height="72dp" android:layout_gravity="bottom" android:orientation="horizontal" android:background="#FFFFFF" android:gravity="center_vertical" android:elevation="8dp">
+        <LinearLayout android:id="@+id/navHome" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:orientation="vertical" android:gravity="center" android:clickable="true" android:focusable="true">
+            <ImageView android:layout_width="22dp" android:layout_height="22dp" android:src="@drawable/ic_nav_home" android:scaleType="fitCenter" android:contentDescription="Home" android:tint="#AAAAAA"/>
+            <TextView android:text="Home" android:textSize="10sp" android:textColor="#AAAAAA" android:layout_marginTop="3dp" android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+        </LinearLayout>
+        <LinearLayout android:id="@+id/navPatients" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:orientation="vertical" android:gravity="center" android:clickable="true" android:focusable="true" android:background="#FFF8F4">
+            <ImageView android:layout_width="22dp" android:layout_height="22dp" android:src="@drawable/ic_person" android:scaleType="fitCenter" android:contentDescription="Patients" android:tint="#8B7355"/>
+            <TextView android:text="Patients" android:textSize="10sp" android:textColor="#8B7355" android:textStyle="bold" android:layout_marginTop="3dp" android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+        </LinearLayout>
+        <LinearLayout android:id="@+id/navSchedule" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:orientation="vertical" android:gravity="center" android:clickable="true" android:focusable="true">
+            <ImageView android:layout_width="22dp" android:layout_height="22dp" android:src="@drawable/ic_calendar" android:scaleType="fitCenter" android:contentDescription="Schedule" android:tint="#AAAAAA"/>
+            <TextView android:text="Schedule" android:textSize="10sp" android:textColor="#AAAAAA" android:layout_marginTop="3dp" android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+        </LinearLayout>
+        <LinearLayout android:id="@+id/navTherapy" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:orientation="vertical" android:gravity="center" android:clickable="true" android:focusable="true">
+            <ImageView android:layout_width="22dp" android:layout_height="22dp" android:src="@drawable/ic_activity" android:scaleType="fitCenter" android:contentDescription="Therapy" android:tint="#AAAAAA"/>
+            <TextView android:text="Therapy" android:textSize="10sp" android:textColor="#AAAAAA" android:layout_marginTop="3dp" android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+        </LinearLayout>
+        <LinearLayout android:id="@+id/navProfile" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:orientation="vertical" android:gravity="center" android:clickable="true" android:focusable="true">
+            <ImageView android:layout_width="22dp" android:layout_height="22dp" android:src="@drawable/ic_nav_profile" android:scaleType="fitCenter" android:contentDescription="Profile" android:tint="#AAAAAA"/>
+            <TextView android:text="Profile" android:textSize="10sp" android:textColor="#AAAAAA" android:layout_marginTop="3dp" android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+        </LinearLayout>
+        <LinearLayout android:id="@+id/navSettings" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:orientation="vertical" android:gravity="center" android:clickable="true" android:focusable="true">
+            <ImageView android:layout_width="22dp" android:layout_height="22dp" android:src="@drawable/ic_settings" android:scaleType="fitCenter" android:contentDescription="Settings" android:tint="#AAAAAA"/>
+            <TextView android:text="Settings" android:textSize="10sp" android:textColor="#AAAAAA" android:layout_marginTop="3dp" android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+        </LinearLayout>
+    </LinearLayout>
+
+</androidx.coordinatorlayout.widget.CoordinatorLayout>

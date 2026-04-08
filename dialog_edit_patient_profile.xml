@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="16dp">
+
+        <!-- Personal Info -->
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="— Personal Info —" android:textSize="11sp" android:textColor="#888888"
+            android:layout_marginBottom="4dp"/>
+
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="Full Name" android:textSize="12sp" android:textColor="#555555"/>
+        <EditText android:id="@+id/etName" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:inputType="textPersonName" android:hint="Enter full name" android:layout_marginBottom="8dp"/>
+
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="Phone" android:textSize="12sp" android:textColor="#555555"/>
+        <EditText android:id="@+id/etPhone" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:inputType="phone" android:hint="Phone number" android:layout_marginBottom="8dp"/>
+
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="Gender (Male / Female / Other)" android:textSize="12sp" android:textColor="#555555"/>
+        <EditText android:id="@+id/etGender" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:inputType="text" android:hint="e.g. Male" android:layout_marginBottom="8dp"/>
+
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="Date of Birth (YYYY-MM-DD)" android:textSize="12sp" android:textColor="#555555"/>
+        <EditText android:id="@+id/etDob" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:inputType="text" android:hint="e.g. 1990-05-15" android:layout_marginBottom="8dp"/>
+
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="Address" android:textSize="12sp" android:textColor="#555555"/>
+        <EditText android:id="@+id/etAddress" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:inputType="textMultiLine" android:hint="Enter address" android:minLines="2"
+            android:layout_marginBottom="12dp"/>
+
+        <!-- Medical Info -->
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="— Medical Info —" android:textSize="11sp" android:textColor="#888888"
+            android:layout_marginBottom="4dp"/>
+
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="Blood Group" android:textSize="12sp" android:textColor="#555555"/>
+        <EditText android:id="@+id/etBloodGroup" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:inputType="text" android:hint="e.g. O+" android:layout_marginBottom="8dp"/>
+
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="Age" android:textSize="12sp" android:textColor="#555555"/>
+        <EditText android:id="@+id/etAge" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:inputType="number" android:hint="e.g. 35" android:layout_marginBottom="12dp"/>
+
+        <!-- Emergency Contact -->
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="— Emergency Contact —" android:textSize="11sp" android:textColor="#888888"
+            android:layout_marginBottom="4dp"/>
+
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="Contact Name" android:textSize="12sp" android:textColor="#555555"/>
+        <EditText android:id="@+id/etEmergencyName" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:inputType="textPersonName" android:hint="Emergency contact name" android:layout_marginBottom="8dp"/>
+
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="Contact Phone" android:textSize="12sp" android:textColor="#555555"/>
+        <EditText android:id="@+id/etEmergencyPhone" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:inputType="phone" android:hint="Emergency contact phone"/>
+
+    </LinearLayout>
+</ScrollView>

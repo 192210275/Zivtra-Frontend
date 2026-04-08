@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.google.android.material.card.MaterialCardView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_margin="6dp"
+    app:cardCornerRadius="12dp"
+    app:cardElevation="0dp"
+    app:cardBackgroundColor="#FFFFFF"
+    app:strokeWidth="0dp">
+
+    <LinearLayout 
+        android:layout_width="match_parent" 
+        android:layout_height="wrap_content"
+        android:orientation="vertical" 
+        android:padding="12dp">
+
+        <!-- Name + badge row -->
+        <LinearLayout 
+            android:layout_width="match_parent" 
+            android:layout_height="wrap_content"
+            android:orientation="horizontal" 
+            android:gravity="center_vertical">
+            <ImageView 
+                android:layout_width="16dp" 
+                android:layout_height="16dp"
+                android:src="@drawable/ic_person" 
+                android:scaleType="fitCenter"
+                android:contentDescription="Patient"
+                android:tint="#759A64"/>
+            <TextView 
+                android:id="@+id/tvCardName"
+                android:layout_width="0dp" 
+                android:layout_height="wrap_content"
+                android:layout_weight="1" 
+                android:text="John Doe"
+                android:textSize="12sp" 
+                android:textStyle="bold" 
+                android:textColor="#1C2B1A"
+                android:layout_marginStart="4dp" 
+                android:maxLines="1" 
+                android:ellipsize="end"/>
+            <TextView 
+                android:id="@+id/tvCardRisk"
+                android:text="low" 
+                android:textSize="9sp"
+                android:textColor="#5B8A35" 
+                android:paddingHorizontal="6dp" 
+                android:paddingVertical="2dp"
+                android:background="@drawable/bg_badge_today"
+                android:layout_width="wrap_content" 
+                android:layout_height="wrap_content"/>
+        </LinearLayout>
+
+        <TextView 
+            android:id="@+id/tvCardTherapy"
+            android:text="Basti Therapy" 
+            android:textSize="11sp"
+            android:textColor="#888888" 
+            android:layout_marginTop="4dp"
+            android:layout_width="wrap_content" 
+            android:layout_height="wrap_content"
+            android:maxLines="1"
+            android:ellipsize="end"/>
+
+        <!-- Progress -->
+        <LinearLayout 
+            android:layout_width="match_parent" 
+            android:layout_height="wrap_content"
+            android:orientation="horizontal" 
+            android:gravity="center_vertical" 
+            android:layout_marginTop="8dp">
+            <TextView 
+                android:text="Progress" 
+                android:textSize="10sp" 
+                android:textColor="#888888"
+                android:layout_width="0dp" 
+                android:layout_height="wrap_content" 
+                android:layout_weight="1"/>
+            <TextView 
+                android:id="@+id/tvCardProgressText"
+                android:text="78%" 
+                android:textSize="10sp" 
+                android:textStyle="bold" 
+                android:textColor="#1C2B1A"
+                android:layout_width="wrap_content" 
+                android:layout_height="wrap_content"/>
+        </LinearLayout>
+        
+        <LinearLayout 
+            android:layout_width="match_parent" 
+            android:layout_height="5dp"
+            android:background="#E8E8E8" 
+            android:layout_marginTop="4dp">
+            <View 
+                android:id="@+id/vCardProgressFill"
+                android:layout_width="0dp" 
+                android:layout_height="match_parent"
+                android:layout_weight="78" 
+                android:background="@drawable/bg_progress_green"/>
+            <View 
+                android:id="@+id/vCardProgressEmpty"
+                android:layout_width="0dp" 
+                android:layout_height="match_parent"
+                android:layout_weight="22" 
+                android:background="@android:color/transparent"/>
+        </LinearLayout>
+
+        <TextView 
+            android:id="@+id/tvCardNext"
+            android:text="Next: Today, 10:00 AM" 
+            android:textSize="10sp"
+            android:textColor="#888888" 
+            android:layout_marginTop="8dp"
+            android:layout_width="wrap_content" 
+            android:layout_height="wrap_content"
+            android:maxLines="1"
+            android:ellipsize="end"/>
+
+        <TextView 
+            android:id="@+id/btnViewProfile" 
+            android:text="View Profile"
+            android:textSize="12sp" 
+            android:textColor="#5B8A35" 
+            android:textStyle="bold"
+            android:layout_width="match_parent" 
+            android:layout_height="36dp"
+            android:gravity="center" 
+            android:layout_marginTop="10dp"
+            android:background="@drawable/bg_view_details"/>
+    </LinearLayout>
+</com.google.android.material.card.MaterialCardView>
